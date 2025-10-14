@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nicanor Leal | Portfólio Futurista</title>
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+<style>
+/* ===== Reset ===== */
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+html {scroll-behavior:smooth;}
+:root {
+--primaria: #c01609;
+--secundaria: #6c757d;
+--escuro: #0a0f1c;
+--claro: #e2e8f0;
+--vidro: rgba(255,255,255,0.1);
+}
+body {background-color:var(--escuro); color:var(--claro); overflow-x:hidden; cursor: crosshair; text-align:center;}
+
+/* ===== Navbar ===== */
+.navegacao {
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:1000;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter:blur(10px);
+    padding:0.5rem 1rem;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow: 0 0 15px rgba(192,22,9,0.5);
+}
+.nav-container {
+    width:100%;
+    max-width:1200px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+.logo img {
+    height:100px; /* ajuste conforme desejar */
+    border-radius:8px;
+}
+.menu {
+    display:flex;
+    list-style:none;
+    gap:3rem;
+}
+.menu-link {
+    color: var(--claro);
+    text-decoration: none;
+    font-weight: 600;
+    position: relative;
+    padding: 0.5rem 0;
+    font-size: 1.4rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+.menu-link:hover {color: var(--primaria);}
+.menu-link::after {content:''; position:absolute; width:0; height:2px; background-color:var(--primaria); bottom:0; left:0; transition: width 0.3s ease-in-out;}
+.menu-link:hover::after {width:100%;}
+
+.hamburguer {
+    display:none;
+    font-size:2rem;
+    cursor:pointer;
+    color:var(--claro);
+}
+
+/* ===== Header ===== */
+.cabecalho {
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    flex-direction:column;
+    padding:2rem;
+    position:relative;
+    z-index:2;
+}
+.foto-perfil {
+    width:350px; height:350px; /* maior */
+    border-radius:50%;
+    border:4px solid var(--vidro);
+    object-fit:cover;
+    animation:flutuar 5s ease-in-out infinite;
+    box-shadow:0 0 30px var(--primaria);
+}
+@keyframes flutuar {0%,100%{transform:translateY(0);}50%{transform:translateY(-15px);}}
+.perfil-nome {
+    font-size:3rem; margin:20px 0;
+    background: linear-gradient(90deg,#c01609,#ff5757);
+    -webkit-background-clip:text; color:transparent;
+    animation:textGradient 3s ease infinite;
+}
+@keyframes textGradient {0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
+.perfil-digitar {
+    font-size:1.5rem; max-width:600px; margin:0 auto;
+    border-right:2px solid var(--primaria);
+    white-space:nowrap; overflow:hidden;
+}
+.perfil-digitar::after {content:'|'; animation: blink 0.7s infinite;}
+@keyframes blink{50%{opacity:0;}}
+
+/* ===== Sections ===== */
+section {padding:6rem 2rem; opacity:0; transform:translateY(50px); transition: all 0.8s ease;}
+section.active {opacity:1; transform:translateY(0);}
+h2 {font-size:2.5rem; margin-bottom:2rem; background: linear-gradient(90deg,#c01609,#ff5757); -webkit-background-clip:text; color:transparent;}
+
+/* Sobre */
+.sobre-caixa {max-width:800px; margin:0 auto; background: rgba(255,255,255,0.1); border-radius:16px; padding:2rem; border:1px solid var(--vidro); backdrop-filter: blur(10px); box-shadow:0 0 20px #c01609;}
+.skills {display:flex; justify-content:center; flex-wrap:wrap; margin-top:1.5rem; gap:1rem;}
+.skill-card {display:flex; flex-direction:column; align-items:center; background: rgba(255,255,255,0.1); border-radius:12px; padding:1rem; min-width:100px; transition: transform 0.3s, box-shadow 0.3s;}
+.skill-card:hover {transform: scale(1.1); box-shadow:0 0 15px #c01609;}
+.skill-card i {font-size:2rem; margin-bottom:0.5rem; color:#ff5757;}
+
+/* Projetos */
+.projetos-caixa {display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:2rem; max-width:1200px; margin:0 auto;}
+.projetos-card {background: rgba(255,255,255,0.1); border-radius:16px; overflow:hidden; border:1px solid var(--vidro); transition: all 0.3s ease; display:flex; flex-direction:column;}
+.projetos-card:hover {transform:translateY(-5px); box-shadow:0 10px 20px #c01609;}
+.projetos-imagem {width:100%; height:180px; object-fit:cover; transition: transform 0.3s;}
+.projetos-card:hover .projetos-imagem {transform: scale(1.05);}
+.caixa-texto-projetos {padding:1rem; flex:1; display:flex; flex-direction:column; justify-content:space-between;}
+.botao-projeto {margin-top:0.5rem; padding:0.5rem 1rem; border-radius:8px; background: linear-gradient(90deg,#c01609,#ff5757); color:var(--claro); text-decoration:none; transition: filter 0.3s; align-self:center;}
+.botao-projeto:hover {filter:brightness(1.2);}
+
+/* Contato */
+.formulario-contato {max-width:500px; margin:1rem auto; padding:2rem; border-radius:16px; display:flex; flex-direction:column; gap:1rem; box-shadow:0 0 20px #c01609;}
+.campo-form {width:100%; padding:0.8rem; border-radius:8px; border:1px solid var(--vidro); background: rgba(255,255,255,0.1); color:var(--claro); font-size:1rem;}
+.botao-form {width:100%; padding:0.8rem; border:none; border-radius:8px; background: linear-gradient(90deg,#c01609,#ff5757); color:var(--claro); font-weight:bold; cursor:pointer; transition: transform 0.3s;}
+.botao-form:hover {transform:translateY(-3px); box-shadow:0 0 15px #c01609;}
+
+/* Footer */
+footer {text-align:center; padding:1rem; background: rgba(0,0,0,0.4); backdrop-filter:blur(10px); color:var(--claro); box-shadow:0 0 15px #c01609;}
+.icones-redes {margin-top:0.5rem;}
+.icone-rede {margin:0 0.5rem; font-size:1.5rem; color:var(--claro); transition: transform 0.3s;}
+.icone-rede:hover {transform: scale(1.2); color:#ff5757;}
+
+/* Partículas */
+canvas#particulas {position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1;}
+
+/* Responsividade */
+@media screen and (max-width:768px){
+    .menu{display:none; flex-direction:column; gap:1rem; position:absolute; top:70px; left:0; width:100%; background: rgba(0,0,0,0.8); padding:1rem 0; border-top:1px solid var(--primaria);}
+    .menu.active{display:flex;}
+    .hamburguer{display:block;}
+    .perfil-nome{font-size:2rem;}
+    .perfil-digitar{font-size:1rem;}
+    .foto-perfil{width:250px;height:250px;}
+    .logo img{height:40px;}
+}
+@media screen and (max-width:480px){
+    .cabecalho{padding:1rem;}
+    .sobre-caixa,.formulario-contato{padding:1rem;}
+}
+</style>
+</head>
+
+<body>
+<canvas id="particulas"></canvas>
+
+<nav class="navegacao">
+  <div class="nav-container">
+    <a href="#inicio" class="logo"><img src="img/logo-nicanor.png" alt="Logo Nicanor Leal"></a>
+    <i class='bx bx-menu hamburguer'></i>
+    <ul class="menu">
+      <li><a href="#inicio" class="menu-link">Início</a></li>
+      <li><a href="#sobre" class="menu-link">Sobre</a></li>
+      <li><a href="#projetos" class="menu-link">Projetos</a></li>
+      <li><a href="#contatos" class="menu-link">Contatos</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="inicio" class="cabecalho">
+<img src="/img/perfil-nicanor.png" alt="Foto de Nicanor Leal" class="foto-perfil">
+<h1 class="perfil-nome">Prazer, sou Nicanor Leal!</h1>
+<div class="perfil-digitar" id="digitar"></div>
+</main>
+
+<section id="sobre">
+<h2>Sobre Mim</h2>
+<div class="sobre-caixa">
+<p>Aos 24 anos, estudo Tecnologia da Informação na Univesp e tenho paixão por transformar ideias em soluções que geram impacto.</p>
+<p>Minhas tecnologias: ReactJS, TypeScript, NodeJS, MySQL, PostgreSQL, Git/GitHub.<br>
+Soft Skills: Proatividade, Organização, Trabalho em Equipe.<br><br>
+“A tecnologia move o mundo. O que você criar com ela pode mover pessoas.”</p>
+<div class="skills">
+<div class="skill-card"><i class='bx bxl-react'></i>ReactJS</div>
+<div class="skill-card"><i class='bx bxl-nodejs'></i>NodeJS</div>
+<div class="skill-card"><i class='bx bxl-git'></i>Git</div>
+<div class="skill-card"><i class='bx bxl-postgresql'></i>PostgreSQL</div>
+</div>
+</div>
+</section>
+
+<section id="projetos">
+<h2>Meus Projetos</h2>
+<div class="projetos-caixa">
+<div class="projetos-card">
+<img src="/img/projeto1.png" alt="Projeto 1" class="projetos-imagem">
+<div class="caixa-texto-projetos">
+<h3>Projeto 1</h3>
+<p>Front-end ReactJS.</p>
+<a href="#" class="botao-projeto" target="_blank">Ver Projeto</a>
+</div>
+</div>
+<div class="projetos-card">
+<img src="/img/projeto2.png" alt="Projeto 2" class="projetos-imagem">
+<div class="caixa-texto-projetos">
+<h3>Projeto 2</h3>
+<p>Back-end NodeJS + banco de dados.</p>
+<a href="#" class="botao-projeto" target="_blank">Ver Projeto</a>
+</div>
+</div>
+<div class="projetos-card">
+<img src="/img/projeto3.png" alt="Projeto 3" class="projetos-imagem">
+<div class="caixa-texto-projetos">
+<h3>Projeto 3</h3>
+<p>Full Stack React + NodeJS.</p>
+<a href="#" class="botao-projeto" target="_blank">Ver Projeto</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contatos">
+<h2>Entre em Contato</h2>
+<form class="formulario-contato" onsubmit="enviarWhats(event)">
+<input type="text" id="nome" class="campo-form" placeholder="Seu Nome" required>
+<textarea id="mensagem" class="campo-form" placeholder="Sua Mensagem" required></textarea>
+<button type="submit" class="botao-form">Enviar para WhatsApp</button>
+</form>
+
+<form class="formulario-contato" onsubmit="enviarEmail(event)">
+<input type="email" id="email" class="campo-form" placeholder="Seu E-mail" required>
+<textarea id="mensagem-email" class="campo-form" placeholder="Sua Mensagem" required></textarea>
+<button type="submit" class="botao-form">Enviar E-mail</button>
+</form>
+</section>
+
+<footer>
+<p>© 2024 Nicanor Leal. Todos os direitos reservados.</p>
+<div class="icones-redes">
+<a href="https://www.linkedin.com/in/nicanor-leal-425b0023a/" target="_blank" class="icone-rede"><i class='bx bxl-linkedin-square'></i></a>
+<a href="https://github.com/nicanorleal" target="_blank" class="icone-rede"><i class='bx bxl-github'></i></a>
+</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@2.6.4/dist/email.min.js"></script>
+<script>
+// ===== EmailJS =====
+emailjs.init("SEU_USER_ID");
+
+function enviarWhats(e){
+e.preventDefault();
+const n=document.getElementById('nome').value.trim();
+const m=document.getElementById('mensagem').value.trim();
+const t='5512991323855';
+if(!n||!m){alert('Preencha todos os campos.');return;}
+window.open(`https://wa.me/${t}?text=${encodeURIComponent(`Olá, meu nome é ${n}. ${m}`)}`,'_blank');
+}
+
+function enviarEmail(e){
+e.preventDefault();
+const mail=document.getElementById('email').value.trim();
+const msg=document.getElementById('mensagem-email').value.trim();
+if(!mail||!msg){alert('Preencha todos os campos.');return;}
+emailjs.send('SEU_SERVICE_ID','SEU_TEMPLATE_ID',{from_email:mail,message:msg})
+.then(()=>{alert('E-mail enviado com sucesso!');document.getElementById('email').value='';document.getElementById('mensagem-email').value='';},
+()=>alert('Erro ao enviar o e-mail. Tente novamente.'));
+}
+
+// ===== Typewriter =====
+const frases=["Desenvolvedor Full Stack.","Criando soluções do Back-end ao Front-end.","Transformando ideias em realidade."];
+let i=0,j=0,digitar=true;
+const digitarElemento=document.getElementById('digitar');
+function typeWriter(){
+if(i>=frases.length)i=0;
+const c=frases[i];
+if(digitar){digitarElemento.textContent=c.substring(0,j+1); j++; if(j===c.length){digitar=false; setTimeout(typeWriter,1500); return;} }
+else{digitarElemento.textContent=c.substring(0,j-1); j--; if(j===0){digitar=true;i++;}}
+setTimeout(typeWriter,digitar?100:50);
+}
+typeWriter();
+
+// ===== Scroll Animation =====
+const sections=document.querySelectorAll('section');
+window.addEventListener('scroll',()=>{sections.forEach(sec=>{if(sec.getBoundingClientRect().top<window.innerHeight-100) sec.classList.add('active');});});
+
+// ===== Partículas =====
+const canvas=document.getElementById('particulas');
+const ctx=canvas.getContext('2d');
+let width=canvas.width=window.innerWidth;
+let height=canvas.height=window.innerHeight;
+const particles=[];
+const colors=['#c01609','#ff0000','#ff5757'];
+function Particle(x,y){
+this.x=x||Math.random()*width;
+this.y=y||Math.random()*height;
+this.size=Math.random()*3+1;
+this.speedX=(Math.random()-0.5)*1.5;
+this.speedY=(Math.random()-0.5)*1.5;
+this.color=colors[Math.floor(Math.random()*colors.length)];
+}
+Particle.prototype.update=function(){
+this.x+=this.speedX; this.y+=this.speedY;
+if(this.x<0||this.x>width) this.speedX*=-1;
+if(this.y<0||this.y>height) this.speedY*=-1;
+}
+Particle.prototype.draw=function(){
+ctx.fillStyle=this.color;
+ctx.beginPath();
+ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+ctx.fill();
+}
+function initParticles(){particles.length=0;let count=window.innerWidth<768?50:120;for(let i=0;i<count;i++) particles.push(new Particle());}
+function animateParticles(){ctx.clearRect(0,0,width,height);particles.forEach(p=>{p.update();p.draw();});connectParticles();requestAnimationFrame(animateParticles);}
+function connectParticles(){for(let a=0;a<particles.length;a++){for(let b=a;b<particles.length;b++){let dx=particles[a].x-particles[b].x;let dy=particles[a].y-particles[b].y;let dist=Math.sqrt(dx*dx+dy*dy);if(dist<100){ctx.strokeStyle='rgba(255,87,87,'+(1-dist/100)+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(particles[a].x,particles[a].y);ctx.lineTo(particles[b].x,particles[b].y);ctx.stroke();ctx.closePath();}}}}
+const mouse={x:null,y:null};
+window.addEventListener('mousemove',(e)=>{mouse.x=e.x; mouse.y=e.y; for(let i=0;i<2;i++) particles.push(new Particle(mouse.x,mouse.y));});
+window.addEventListener('resize',()=>{width=canvas.width=window.innerWidth;height=canvas.height=window.innerHeight;initParticles();});
+initParticles();animateParticles();
+
+// ===== Menu Hamburguer =====
+const hamburguer = document.querySelector('.hamburguer');
+const menu = document.querySelector('.menu');
+hamburguer.addEventListener('click', () => { menu.classList.toggle('active'); });
+
+</script>
+</body>
+</html>
+
